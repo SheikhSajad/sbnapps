@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masjid Fund Raising · Masjid Committee</title>
+<meta name="description" content="Help build your masjid. See what the work is, how much is collected, and every rupee spent — with bills.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Masjid Committee">
+<meta property="og:title" content="Help build your masjid">
+<meta property="og:description" content="See the work, the progress, and every rupee spent — with bills. Give by UPI.">
+<meta property="og:image" content="https://fundraise.sbnapps.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#065F46">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --em9:#064E3B;--em8:#065F46;--em7:#047857;--em6:#059669;--em1:#D1FAE5;--em05:#ECFDF5;
+    --gold:#D89C2B;--gold4:#F2B705;--gold1:#F5E6CF;--gold05:#FDF8EE;--brown:#8C5A1A;
+    --ink:#111827;--ink2:#374151;--mut:#6B7280;--line:#E5E7EB;--bg:#F8FAF9;--card:#fff;--red:#DC2626;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:2.1}
+  a{color:var(--em7)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 120px max(16px,env(safe-area-inset-right))}
+  header.top{background:var(--em8);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+  header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;text-decoration:none;color:#fff}
+  .brand .tile{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#F2B705,#D89C2B);display:grid;place-items:center}
+  .brand small{display:block;font-weight:500;color:#A7F3D0;font-size:12px;margin-top:-2px}
+  .hero{position:relative;background:var(--em8);color:#fff;border-radius:0 0 28px 28px;overflow:hidden}
+  .hero .cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;max-height:420px}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,78,59,0) 30%,rgba(6,78,59,.92) 100%)}
+  .hero .wrap{padding-bottom:0}
+  .hero .txt{position:relative;padding:18px 0 26px}
+  .hero.has-cover .txt{position:absolute;left:0;right:0;bottom:0}
+  .masjid{color:#FCD34D;font-weight:700;font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+  h1{font-size:clamp(24px,5.5vw,36px);line-height:1.15;margin:6px 0 4px;font-weight:800;text-wrap:balance}
+  h1.ur{font-size:clamp(22px,5vw,30px);line-height:1.9;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}
+  .chip.ok{background:#FDE68A;color:#78350F}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+  .prog .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .prog .amt{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .prog .of{color:var(--mut)}
+  .prog .pct{margin-left:auto;font-weight:800;color:var(--em7);font-size:18px}
+  .bar{position:relative;height:12px;border-radius:99px;background:var(--em05);margin:12px 0 6px;overflow:visible}
+  .bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--em6),var(--em7));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .bar .mark{position:absolute;top:-4px;width:2px;height:20px;background:var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:17px}
+  .stat span{font-size:12px;color:var(--mut)}
+  h2{font-size:17px;margin:26px 0 8px;font-weight:800}
+  .story{white-space:pre-wrap;color:var(--ink2)}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row .grow{flex:1;min-width:0}
+  .row .t{font-weight:700}
+  .row .s{font-size:12px;color:var(--mut)}
+  .row .v{font-weight:800;white-space:nowrap}
+  .bill{font-size:12px;font-weight:700;text-decoration:none;background:var(--em05);color:var(--em7);border-radius:99px;padding:3px 9px;white-space:nowrap}
+  .sum{display:flex;justify-content:space-between;padding:4px 0}
+  .sum.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-weight:800}
+  .upd img{width:100%;border-radius:12px;margin-top:8px;display:block}
+  .heart{width:32px;height:32px;border-radius:50%;background:var(--gold05);display:grid;place-items:center;color:var(--gold);flex:none}
+  .give{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:5}
+  .give .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .btn{appearance:none;border:0;border-radius:99px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn.pri{background:var(--em7);color:#fff;flex:1}
+  .btn.sec{background:var(--em05);color:var(--em8)}
+  .btn.wa{background:#1FA855;color:#fff}
+  .btn:disabled{opacity:.6}
+  dialog{border:0;border-radius:22px;padding:0;width:min(440px,94vw);max-height:92vh}
+  dialog::backdrop{background:rgba(17,24,39,.55)}
+  .dlg{padding:20px}
+  .dlg h3{margin:0 0 4px;font-size:20px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--ink2)}
+  input,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  input:focus,textarea:focus{outline:2px solid var(--em1);border-color:var(--em6)}
+  .amts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .amts button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+  .amts button.on{background:var(--em05);border-color:var(--em6);color:var(--em8)}
+  .upi{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .upi code{flex:1;font-size:14px;overflow-wrap:anywhere}
+  #qr{display:flex;justify-content:center;margin:12px 0}
+  #qr img,#qr canvas{border:8px solid #fff;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+  .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--em7);color:#fff;font-size:12px;font-weight:800;margin-right:6px}
+  .note{font-size:12px;color:var(--mut)}
+  .err{color:var(--red);font-size:13px;margin-top:8px}
+  .ok-box{background:var(--em05);border-radius:14px;padding:16px;text-align:center}
+  .center{text-align:center}
+  .muted{color:var(--mut)}
+  .skel{background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:10px}
+  @keyframes sh{to{background-position:-200% 0}}
+  .done-banner{background:var(--gold05);border:1px solid var(--gold1);border-radius:16px;padding:14px;margin-top:14px;color:var(--brown);font-weight:600}
+  .how{display:grid;gap:10px;margin-top:12px}
+  .how div{display:flex;gap:12px;align-items:flex-start}
+  .how i{font-style:normal;flex:none;width:30px;height:30px;border-radius:10px;background:var(--em05);color:var(--em7);display:grid;place-items:center;font-weight:800}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:36px}
+  @media (prefers-reduced-motion:reduce){.bar .fill{transition:none}.skel{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">
+    <span class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c-.6 1.6-2 2.6-2 4.2 0 .9.6 1.6 1.4 1.8V9H6.5C6.5 6.5 9 4.6 12 2zm0 0c3 2.6 5.5 4.5 5.5 7H12.6V8c.8-.2 1.4-.9 1.4-1.8C14 4.6 12.6 3.6 12 2zM4 10h16v2H4zM5 13h14v9h-4v-4a3 3 0 0 0-6 0v4H5z"/></svg></span>
+    <span>Masjid Committee<small>Fund raising</small></span>
+  </a>
+</div></header>
+
+<main id="app"></main>
+
+<div class="give" id="giveBar" hidden><div class="in">
+  <button class="btn sec" id="shareBtn" aria-label="Share">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 1.6l6.7 3.4A3 3 0 1 0 18 16z"/></svg>Share</button>
+  <button class="btn pri" id="giveBtn">Give now</button>
+</div></div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SB = 'https://ryolwbifazhxyzmkuala.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5b2x3YmlmYXpoeHl6bWt1YWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1OTkzMjEsImV4cCI6MjA4OTE3NTMyMX0.D7ND55aI6nodLOVZFBEu8z7jhIR1lWydG0uLKc48JKw';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.sbnapps.masjidcommittee';
+const app = document.getElementById('app');
+const code = (new URLSearchParams(location.search).get('c') || location.hash.replace('#','') || '').trim().toLowerCase();
+let F = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = v => {
+  v = Math.round(Number(v)||0); const neg = v<0; let s = String(Math.abs(v));
+  if (s.length>3){ const l=s.slice(-3); let r=s.slice(0,-3); const p=[]; while(r.length>2){p.unshift(r.slice(-2)); r=r.slice(0,-2);} if(r) p.unshift(r); s=p.join(',')+','+l; }
+  return (neg?'-':'')+'₹'+s;
+};
+const d = v => { const x = v ? new Date(v) : null; return x && !isNaN(x) ? x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : ''; };
+const statusLabel = s => ({active:'Collecting',in_progress:'Work in progress',completed:'Completed'}[s]||s);
+const isUr = s => /[؀-ۿ]/.test(s||'');
+
+async function rpc(fn, body){
+  const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer '+KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){}
+  if (!r.ok) throw new Error((j && (j.message||j.hint)) || 'Something went wrong');
+  return j;
+}
+
+function landing(){
+  document.title = 'Masjid Fund Raising · Masjid Committee';
+  app.innerHTML = `
+  <section class="hero"><div class="wrap"><div class="txt">
+    <div class="masjid">Masjid Committee</div>
+    <h1>Build your masjid together — and see every rupee.</h1>
+    <p style="color:#D1FAE5;margin:6px 0 0">Masjid committees raise money here for real work: new washrooms, a roof, carpets, a hamam. Each project is approved by the masjid's chairman, shows how much is collected, and lists every expense with its bill.</p>
+  </div></div></section>
+  <div class="wrap">
+    <div class="card">
+      <h2 style="margin-top:0">How it works</h2>
+      <div class="how">
+        <div><i>1</i><span>The committee gets an estimate for the work and posts it.</span></div>
+        <div><i>2</i><span>The masjid's chairman approves it — only then is it public.</span></div>
+        <div><i>3</i><span>Anyone gives by UPI. The committee confirms each gift when the money arrives.</span></div>
+        <div><i>4</i><span>Work starts once enough is collected. Updates and bills are posted as it goes.</span></div>
+        <div><i>5</i><span>When it is done, the final account is shown. Anything left over stays in the masjid's account.</span></div>
+      </div>
+    </div>
+    <div class="card center">
+      <p style="margin-top:0">Got a link from your masjid? Open it to see that project. Or enter its code:</p>
+      <form id="codeForm" style="display:flex;gap:8px"><input id="codeIn" placeholder="e.g. 3f9a2c" maxlength="12" autocapitalize="off"><button class="btn pri" style="flex:none">Open</button></form>
+      <p class="note" style="margin-top:14px">Run a masjid? Manage your register, chanda and fund raising in the <a href="${PLAY}">Masjid Committee app</a>.</p>
+    </div>
+    <footer>Masjid Committee · <a href="https://sbnapps.com/masjid-committee/">sbnapps.com</a> · <a href="https://sbnapps.com/masjid-committee/privacy/">Privacy</a></footer>
+  </div>`;
+  document.getElementById('codeForm').onsubmit = e => { e.preventDefault(); const v = document.getElementById('codeIn').value.trim(); if (v) location.search = '?c='+encodeURIComponent(v); };
+}
+
+function skeleton(){
+  app.innerHTML = `<div class="wrap"><div class="skel" style="height:200px;margin-top:16px"></div><div class="skel" style="height:28px;margin-top:16px;width:70%"></div><div class="skel" style="height:120px;margin-top:16px"></div></div>`;
+}
+
+function render(f){
+  F = f;
+  const title = f.title_en, titleUr = f.title_ur;
+  const raised = +f.raised||0, goal = +f.goal||0, spent = +f.spent||0;
+  const pct = goal ? Math.min(100, Math.round(raised/goal*100)) : 0;
+  const open = f.status==='active' || f.status==='in_progress';
+  const m = f.masjid || {};
+  document.title = `${title} · ${m.name_en || 'Masjid'}`;
+  app.innerHTML = `
+  <section class="hero ${f.cover_url?'has-cover':''}">
+    ${f.cover_url ? `<img class="cover" src="${esc(f.cover_url)}" alt=""><div class="shade"></div>` : ''}
+    <div class="wrap"><div class="txt">
+      <div class="masjid">${esc(m.name_en||'')}${m.name_ur?` · <span class="ur" style="text-transform:none">${esc(m.name_ur)}</span>`:''}</div>
+      <h1>${esc(title)}</h1>
+      ${titleUr ? `<h1 class="ur">${esc(titleUr)}</h1>` : ''}
+      <div class="chips">
+        <span class="chip">${esc(statusLabel(f.status))}</span>
+        ${f.approved_by ? `<span class="chip ok">✓ Approved by chairman ${esc(f.approved_by)}</span>` : ''}
+      </div>
+    </div></div>
+  </section>
+  <div class="wrap">
+    ${f.status==='completed' ? `<div class="done-banner">Alhamdulillah, this work is complete${f.completed_at?' ('+d(f.completed_at)+')':''}. ${spent<=raised?`${inr(raised-spent)} left over has gone to the masjid's account.`:''}</div>` : ''}
+    <div class="card prog">
+      <div class="big"><span class="amt">${inr(raised)}</span><span class="of">raised of ${inr(goal)}</span><span class="pct">${pct}%</span></div>
+      <div class="bar"><div class="fill" id="fill"></div>${f.start_pct>0&&f.start_pct<100?`<div class="mark" style="left:${f.start_pct}%"></div>`:''}</div>
+      ${f.start_pct>0&&f.start_pct<100 && f.status==='active' ? `<div class="note">Work starts when ${f.start_pct}% (${inr(goal*f.start_pct/100)}) is collected.</div>` : ''}
+      <div class="stats">
+        <div class="stat"><b>${f.donors}</b><span>gifts</span></div>
+        <div class="stat"><b>${inr(Math.max(goal-raised,0))}</b><span>still needed</span></div>
+        <div class="stat"><b>${inr(spent)}</b><span>spent so far</span></div>
+      </div>
+    </div>
+
+    ${f.story ? `<h2>About this work</h2><div class="card story ${isUr(f.story)?'ur':''}">${esc(f.story)}</div>` : ''}
+
+    ${(f.estimate_by||f.estimate_url) ? `<h2>The estimate</h2><div class="card"><div class="row"><div class="grow"><div class="t">${inr(goal)}</div>${f.estimate_by?`<div class="s">Given by ${esc(f.estimate_by)}</div>`:''}</div>${f.estimate_url?`<a class="bill" href="${esc(f.estimate_url)}" target="_blank" rel="noopener">View estimate</a>`:''}</div></div>` : ''}
+
+    ${(f.updates||[]).length ? `<h2>Updates</h2>${f.updates.map(u=>`<div class="card upd"><div class="note">${d(u.date)}</div><div class="${isUr(u.body)?'ur':''}">${esc(u.body)}</div>${u.photo_url?`<img src="${esc(u.photo_url)}" alt="" loading="lazy">`:''}</div>`).join('')}` : ''}
+
+    <h2>Where the money went</h2>
+    <div class="card">
+      <div class="sum"><span>Received</span><b style="color:var(--em7)">${inr(raised)}</b></div>
+      <div class="sum"><span>Spent</span><b style="color:var(--red)">${inr(spent)}</b></div>
+      <div class="sum total"><span>${f.status==='completed'?'Left over → masjid account':'In hand'}</span><span>${inr(raised-spent)}</span></div>
+      ${(f.expenses||[]).length ? `<div style="margin-top:10px">${f.expenses.map(e=>`<div class="row"><div class="grow"><div class="t">${esc(e.title)}</div><div class="s">${d(e.date)}</div></div>${e.bill_url?`<a class="bill" href="${esc(e.bill_url)}" target="_blank" rel="noopener">Bill</a>`:''}<div class="v">${inr(e.amount)}</div></div>`).join('')}</div>` : `<p class="note" style="margin-bottom:0">Nothing spent yet.</p>`}
+    </div>
+
+    ${f.closing_note ? `<h2>Final note from the committee</h2><div class="card ${isUr(f.closing_note)?'ur':''}">${esc(f.closing_note)}</div>` : ''}
+
+    ${(f.recent||[]).length ? `<h2>Recent gifts</h2><div class="card">${f.recent.slice(0,20).map(r=>`<div class="row"><div class="heart">♥</div><div class="grow"><div class="t">${esc(r.name||'Anonymous')}</div>${r.message?`<div class="s ${isUr(r.message)?'ur':''}">${esc(r.message)}</div>`:''}</div><div class="v">${inr(r.amount)}</div></div>`).join('')}</div>` : ''}
+
+    <footer>Every gift is confirmed by the masjid committee when the money arrives.<br>Masjid Committee · <a href="${PLAY}">Get the app</a> · <a href="https://sbnapps.com/masjid-committee/privacy/">Privacy</a></footer>
+  </div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const el=document.getElementById('fill'); if(el) el.style.width = pct+'%'; }));
+  const bar = document.getElementById('giveBar');
+  bar.hidden = false;
+  const gb = document.getElementById('giveBtn');
+  gb.hidden = !open; gb.style.display = open ? '' : 'none';
+}
+
+function share(){
+  const url = location.origin + location.pathname + '?c=' + code;
+  const text = `${F.title_en} — ${(F.masjid||{}).name_en||''}\nPlease help with this masjid work. Full details and accounts:\n${url}`;
+  if (navigator.share) { navigator.share({title:F.title_en, text, url}).catch(()=>{}); return; }
+  openDlg(`<h3>Share</h3>
+    <a class="btn wa" style="width:100%;margin-top:12px" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <div class="upi" style="margin-top:10px"><code>${esc(url)}</code><button class="btn sec" style="padding:8px 12px" id="cp">Copy</button></div>
+    <div style="text-align:right;margin-top:12px"><button class="btn sec" onclick="dlg.close()">Close</button></div>`);
+  document.getElementById('cp').onclick = async e => { try{ await navigator.clipboard.writeText(url); e.target.textContent='Copied'; }catch(_){} };
+}
+
+const dlg = document.getElementById('dlg');
+function openDlg(html){ document.getElementById('dlgBody').innerHTML = html; if(!dlg.open) dlg.showModal(); }
+
+function give(){
+  const upi = F.upi_id;
+  const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  openDlg(`
+    <h3>Give</h3>
+    <p class="note" style="margin:0">${esc(F.title_en)} · ${esc((F.masjid||{}).name_en||'')}</p>
+    <label for="amt">Amount (₹)</label>
+    <input id="amt" inputmode="numeric" pattern="[0-9]*" placeholder="1000">
+    <div class="amts">${[500,1000,2000,5000,10000].map(a=>`<button type="button" data-a="${a}">${inr(a)}</button>`).join('')}</div>
+    ${upi ? `
+      <p style="margin:16px 0 4px"><span class="step">1</span><b>Pay by UPI</b></p>
+      ${mobile ? `<button class="btn pri" style="width:100%" id="payUpi">Open UPI app</button>` : `<div id="qr"></div><p class="note center">Scan with any UPI app</p>`}
+      <div class="upi"><code>${esc(upi)}</code><button class="btn sec" style="padding:8px 12px" id="cpUpi">Copy</button></div>
+    ` : `<p class="note" style="margin-top:14px">Give the money to the masjid committee, then tell them below.</p>`}
+    <p style="margin:18px 0 4px"><span class="step">${upi?2:1}</span><b>Tell the committee</b></p>
+    <label for="nm">Your name</label>
+    <input id="nm" autocomplete="name">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="anon" style="width:auto"> Don't show my name</label>
+    <label for="utr">UPI reference / UTR <span class="muted">(optional, helps the committee find it)</span></label>
+    <input id="utr" inputmode="numeric">
+    <label for="ph">Mobile <span class="muted">(optional, not shown)</span></label>
+    <input id="ph" inputmode="tel" autocomplete="tel">
+    <label for="msg">Dua / message <span class="muted">(optional)</span></label>
+    <textarea id="msg" rows="2"></textarea>
+    <div class="err" id="err"></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn sec" type="button" onclick="dlg.close()">Close</button><button class="btn pri" id="sendBtn">I've given — send</button></div>
+  `);
+  const amt = document.getElementById('amt');
+  const drawQr = () => {
+    const box = document.getElementById('qr'); if (!box || !window.QRCode) return;
+    box.innerHTML = '';
+    const a = parseInt(amt.value,10);
+    new QRCode(box, {text: upiLink(a), width:180, height:180, correctLevel: QRCode.CorrectLevel.M});
+  };
+  document.querySelectorAll('.amts button').forEach(b => b.onclick = () => {
+    amt.value = b.dataset.a; document.querySelectorAll('.amts button').forEach(x=>x.classList.toggle('on', x===b)); drawQr();
+  });
+  amt.oninput = () => { document.querySelectorAll('.amts button').forEach(x=>x.classList.toggle('on', x.dataset.a===amt.value)); drawQr(); };
+  drawQr();
+  const cu = document.getElementById('cpUpi'); if (cu) cu.onclick = async e => { try{ await navigator.clipboard.writeText(upi); e.target.textContent='Copied'; }catch(_){} };
+  const pu = document.getElementById('payUpi'); if (pu) pu.onclick = () => {
+    const a = parseInt(amt.value,10);
+    if (!a){ document.getElementById('err').textContent = 'Enter the amount first.'; return; }
+    location.href = upiLink(a);
+  };
+  document.getElementById('sendBtn').onclick = send;
+}
+
+function upiLink(a){
+  const p = new URLSearchParams({pa:F.upi_id, pn:((F.masjid||{}).name_en||'Masjid').slice(0,40), cu:'INR', tn:'Fundraise '+code});
+  if (a>0) p.set('am', String(a));
+  return 'upi://pay?' + p.toString();
+}
+
+async function send(){
+  const err = document.getElementById('err'), btn = document.getElementById('sendBtn');
+  const a = parseInt(document.getElementById('amt').value,10);
+  if (!a || a<1){ err.textContent = 'Enter the amount you gave.'; return; }
+  btn.disabled = true; err.textContent = '';
+  try{
+    await rpc('fundraiser_pledge', {
+      p_code: code, p_name: document.getElementById('nm').value, p_amount: a,
+      p_utr: document.getElementById('utr').value, p_message: document.getElementById('msg').value,
+      p_anonymous: document.getElementById('anon').checked, p_phone: document.getElementById('ph').value
+    });
+    openDlg(`<div class="ok-box"><div style="font-size:40px">🤲</div><h3>JazakAllah khair</h3><p style="margin:6px 0 0">Your gift of <b>${inr(a)}</b> has been sent to the committee. It will appear here once they confirm the money has arrived.</p></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn sec" onclick="dlg.close()">Close</button><button class="btn wa" style="flex:1" id="sh2">Share with family</button></div>`);
+    document.getElementById('sh2').onclick = () => { dlg.close(); share(); };
+  }catch(e){ err.textContent = e.message; btn.disabled = false; }
+}
+
+document.getElementById('shareBtn').onclick = () => F && share();
+document.getElementById('giveBtn').onclick = () => F && give();
+
+(async () => {
+  if (!code){ landing(); return; }
+  skeleton();
+  try{
+    const f = await rpc('fundraiser_public', {p_code: code});
+    if (!f){ app.innerHTML = `<div class="wrap"><div class="card center" style="margin-top:24px"><h2 style="margin-top:0">Not found</h2><p class="muted">This fundraiser does not exist or is not open yet. Check the link with your masjid committee.</p><a class="btn sec" href="./">Fund raising home</a></div></div>`; return; }
+    render(f);
+  }catch(e){
+    app.innerHTML = `<div class="wrap"><div class="card center" style="margin-top:24px"><h2 style="margin-top:0">Could not load</h2><p class="muted">${esc(e.message)}</p><button class="btn pri" onclick="location.reload()">Try again</button></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
