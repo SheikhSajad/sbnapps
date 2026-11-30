@@ -201,7 +201,7 @@ function render(f){
       ${titleUr ? `<h1 class="ur">${esc(titleUr)}</h1>` : ''}
       <div class="chips">
         <span class="chip">${esc(statusLabel(f.status))}</span>
-        ${f.approved_by ? `<span class="chip ok">✓ Approved by chairman ${esc(f.approved_by)}</span>` : ''}
+        ${f.approved_by ? `<span class="chip ok">✓ Approved by ${esc(f.approved_by)}</span>` : ''}
       </div>
     </div></div>
   </section>
