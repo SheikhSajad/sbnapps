@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SBNApps Studio</title>
 <meta name="description" content="SBNApps builds Flutter and Supabase apps for masjids, boutiques, schools and local businesses, from Kashmir.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VC774HWXXE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VC774HWXXE');</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='11' fill='%236c47ff'/><path d='M12 32.5H22.5a5 5 0 0 0 0-10h-5a5 5 0 0 1 0-10h8' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='30' cy='12.5' r='3.4' fill='%23ffb020'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -806,6 +808,19 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  addEventListener('load',()=>ScrollTrigger.refresh());
 }
 
+/* analytics events (Google Analytics G-VC774HWXXE) */
+const ga=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn,.nav .btn');if(a)ga('cta_click',{label:a.textContent.trim()});
+ const t=e.target.closest('#tabs button');if(t)ga('product_view',{product:t.textContent.trim()});
+ const k=e.target.closest('#pick button');if(k)ga('hero_product',{product:k.textContent.trim()});
+ const n=e.target.closest('.node');if(n)ga('stack_block',{block:n.dataset.id});
+ const g=e.target.closest('.sg');if(g)ga('stitch_stage',{stage:+g.dataset.i+1});
+ const d=e.target.closest('summary');if(d)ga('faq_open',{question:d.textContent.trim().slice(0,90)});},{capture:true});
+$('sgPlay').addEventListener('click',()=>ga('stitch_play'));
+let slid=false;$('sliders').addEventListener('change',()=>{if(!slid){slid=true;ga('stitch_measure')}});
+const ioSec=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ga('section_view',{section:e.target.id});ioSec.unobserve(e.target)}}),{threshold:.4});
+['products','stitch','services','stack','process','about','faq','contact'].forEach(id=>{const el=$(id);if(el)ioSec.observe(el)});
+
 /* contact: posts to Web3Forms, which emails hello@sbnapps.com */
 const form=$('form'),fmsg=$('fmsg'),send=$('send');
 const say=(t,c)=>{fmsg.textContent=t;fmsg.className='fmsg '+(c||'')};
@@ -819,7 +834,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
    body:JSON.stringify({access_key:'e0d23427-818d-4e0c-8c88-26dc0c12f202',subject:'New enquiry from sbnapps.com: '+$('fb').value,from_name:'SBNApps website',name,email,replyto:email,phone:$('fp').value.trim(),business:$('fb').value,message})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success)throw new Error(j.message||'failed');
-  form.reset();say('Thank you. Your message is in our inbox and we\'ll reply within a day.','ok')}
+  ga('generate_lead',{business:$('fb').value});form.reset();say('Thank you. Your message is in our inbox and we\'ll reply within a day.','ok')}
  catch(err){say('Sorry, that didn\'t send. Please email hello@sbnapps.com directly.','err')}
  finally{clearTimeout(tm);send.disabled=false;send.textContent='Send message'}});
 }
