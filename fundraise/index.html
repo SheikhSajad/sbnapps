@@ -234,6 +234,7 @@ function render(f){
       <div class="sum"><span>Received</span><b style="color:var(--em7)">${inr(raised)}</b></div>
       <div class="sum"><span>Spent</span><b style="color:var(--red)">${inr(spent)}</b></div>
       <div class="sum total"><span>${f.status==='completed'?'Left over → masjid account':'In hand'}</span><span>${inr(raised-spent)}</span></div>
+      ${(+f.raised_before>0 || +f.spent_before>0) ? `<p class="note" style="margin:8px 0 0">Includes ${inr(f.raised_before)} collected and ${inr(f.spent_before)} spent before this page was started.</p>` : ''}
       ${(f.expenses||[]).length ? `<div style="margin-top:10px">${f.expenses.map(e=>`<div class="row"><div class="grow"><div class="t">${esc(e.title)}</div><div class="s">${d(e.date)}</div></div>${e.bill_url?`<a class="bill" href="${esc(e.bill_url)}" target="_blank" rel="noopener">Bill</a>`:''}<div class="v">${inr(e.amount)}</div></div>`).join('')}</div>` : `<p class="note" style="margin-bottom:0">Nothing spent yet.</p>`}
     </div>
 
