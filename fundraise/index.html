@@ -89,6 +89,11 @@
   .amts button.on{background:var(--em05);border-color:var(--em6);color:var(--em8)}
   .upi{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}
   .upi code{flex:1;font-size:14px;overflow-wrap:anywhere}
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .app{appearance:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--ink)}
+  .app span{width:34px;height:34px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .app:active{background:var(--em05)}
+  details summary{cursor:pointer;text-align:center}
   #qr{display:flex;justify-content:center;margin:12px 0}
   #qr img,#qr canvas{border:8px solid #fff;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
   .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--em7);color:#fff;font-size:12px;font-weight:800;margin-right:6px}
@@ -261,7 +266,8 @@ function openDlg(html){ document.getElementById('dlgBody').innerHTML = html; if(
 
 function give(){
   const upi = F.upi_id;
-  const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const mobile = ios || /Android/i.test(navigator.userAgent);
   openDlg(`
     <h3>Give</h3>
     <p class="note" style="margin:0">${esc(F.title_en)} · ${esc((F.masjid||{}).name_en||'')}</p>
@@ -270,7 +276,11 @@ function give(){
     <div class="amts">${[500,1000,2000,5000,10000].map(a=>`<button type="button" data-a="${a}">${inr(a)}</button>`).join('')}</div>
     ${upi ? `
       <p style="margin:16px 0 4px"><span class="step">1</span><b>Pay by UPI</b></p>
-      ${mobile ? `<button class="btn pri" style="width:100%" id="payUpi">Open UPI app</button>` : `<div id="qr"></div><p class="note center">Scan with any UPI app</p>`}
+      ${ios ? `<p class="note" style="margin:0 0 8px">Choose your UPI app:</p>
+        <div class="apps">${UPI_APPS.map(a=>`<button type="button" class="app" data-app="${a.id}"><span style="background:${a.bg}">${a.short}</span>${a.name}</button>`).join('')}</div>
+        <details style="margin-top:10px"><summary class="note">Pay from another phone / QR code</summary><div id="qr"></div></details>`
+      : mobile ? `<button class="btn pri" style="width:100%" id="payUpi">Open UPI app</button><p class="note center" style="margin:6px 0 0">Your phone will ask which UPI app to use.</p>`
+      : `<div id="qr"></div><p class="note center">Scan with any UPI app</p>`}
       <div class="upi"><code>${esc(upi)}</code><button class="btn sec" style="padding:8px 12px" id="cpUpi">Copy</button></div>
     ` : `<p class="note" style="margin-top:14px">Give the money to the masjid committee, then tell them below.</p>`}
     <p style="margin:18px 0 4px"><span class="step">${upi?2:1}</span><b>Tell the committee</b></p>
@@ -298,7 +308,14 @@ function give(){
   });
   amt.oninput = () => { document.querySelectorAll('.amts button').forEach(x=>x.classList.toggle('on', x.dataset.a===amt.value)); drawQr(); };
   drawQr();
+  const det = document.querySelector('#dlgBody details'); if (det) det.ontoggle = drawQr;
   const cu = document.getElementById('cpUpi'); if (cu) cu.onclick = async e => { try{ await navigator.clipboard.writeText(upi); e.target.textContent='Copied'; }catch(_){} };
+  document.querySelectorAll('.app').forEach(b => b.onclick = () => {
+    const a = parseInt(amt.value,10);
+    if (!a){ document.getElementById('err').textContent = 'Enter the amount first.'; amt.focus(); return; }
+    const app = UPI_APPS.find(x => x.id === b.dataset.app);
+    location.href = upiLink(a, app.scheme);
+  });
   const pu = document.getElementById('payUpi'); if (pu) pu.onclick = () => {
     const a = parseInt(amt.value,10);
     if (!a){ document.getElementById('err').textContent = 'Enter the amount first.'; return; }
@@ -307,10 +324,20 @@ function give(){
   document.getElementById('sendBtn').onclick = send;
 }
 
-function upiLink(a){
+// iPhone has no "choose an app" screen for upi:// links (it opens whichever app
+// claimed it, often WhatsApp), so on iPhone we link to each app directly.
+const UPI_APPS = [
+  {id:'gpay',    name:'Google Pay', short:'G',  bg:'#1A73E8', scheme:'gpay://upi/pay?'},
+  {id:'phonepe', name:'PhonePe',    short:'Pe', bg:'#5F259F', scheme:'phonepe://pay?'},
+  {id:'paytm',   name:'Paytm',      short:'P',  bg:'#00B9F1', scheme:'paytmmp://pay?'},
+  {id:'bhim',    name:'BHIM',       short:'B',  bg:'#F47920', scheme:'bhim://upi/pay?'},
+  {id:'cred',    name:'CRED',       short:'C',  bg:'#111827', scheme:'credpay://upi/pay?'},
+  {id:'any',     name:'Other app',  short:'₹',  bg:'#047857', scheme:'upi://pay?'},
+];
+function upiLink(a, prefix){
   const p = new URLSearchParams({pa:F.upi_id, pn:((F.masjid||{}).name_en||'Masjid').slice(0,40), cu:'INR', tn:'Fundraise '+code});
   if (a>0) p.set('am', String(a));
-  return 'upi://pay?' + p.toString();
+  return (prefix || 'upi://pay?') + p.toString();
 }
 
 async function send(){
