@@ -282,6 +282,7 @@ function give(){
       : mobile ? `<button class="btn pri" style="width:100%" id="payUpi">Open UPI app</button><p class="note center" style="margin:6px 0 0">Your phone will ask which UPI app to use.</p>`
       : `<div id="qr"></div><p class="note center">Scan with any UPI app</p>`}
       <div class="upi"><code>${esc(upi)}</code><button class="btn sec" style="padding:8px 12px" id="cpUpi">Copy</button></div>
+      ${mobile ? `<p class="note" style="margin:8px 0 0">If your app says <b>limit exceeded</b> or <b>declined</b>, tap Copy, open your UPI app yourself and pay to this UPI ID. Then come back and fill step 2.</p>` : ''}
     ` : `<p class="note" style="margin-top:14px">Give the money to the masjid committee, then tell them below.</p>`}
     <p style="margin:18px 0 4px"><span class="step">${upi?2:1}</span><b>Tell the committee</b></p>
     <label for="nm">Your name</label>
@@ -335,9 +336,10 @@ const UPI_APPS = [
   {id:'any',     name:'Other app',  short:'₹',  bg:'#047857', scheme:'upi://pay?'},
 ];
 function upiLink(a, prefix){
-  const p = new URLSearchParams({pa:F.upi_id, pn:((F.masjid||{}).name_en||'Masjid').slice(0,40), cu:'INR', tn:'Fundraise '+code});
-  if (a>0) p.set('am', String(a));
-  return (prefix || 'upi://pay?') + p.toString();
+  // encodeURIComponent, not URLSearchParams: UPI apps show '+' for spaces
+  const q = {pa:F.upi_id, pn:((F.masjid||{}).name_en||'Masjid').slice(0,40), tn:'Fundraise '+code, cu:'INR'};
+  if (a>0) q.am = String(a);
+  return (prefix || 'upi://pay?') + Object.entries(q).map(([k,v]) => k+'='+encodeURIComponent(v)).join('&');
 }
 
 async function send(){
