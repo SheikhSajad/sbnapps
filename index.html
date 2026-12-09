@@ -222,6 +222,18 @@ footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 
+
+.shots{margin-top:22px}
+.shots h3{font-size:22px;margin:0 0 14px}
+.shotrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.shot{flex:none;margin:0;scroll-snap-align:start;display:grid;gap:10px;justify-items:center}
+.shot .phone{position:relative;left:auto;top:auto;margin:0;width:272px;height:556px;zoom:.74;box-shadow:none;animation:none}
+.shot figcaption{font-weight:700;font-size:15px}
+.shot .scr.in{animation:none}
+.drum{position:relative;width:108px;height:108px;margin:6px auto 2px}
+.drum svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 2.4s linear infinite}
+.drum b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--c);letter-spacing:-.03em}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* stitch demo */
 #stitch{background:light-dark(#fff3f7,#1b0f18)}
 .sd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -362,6 +374,7 @@ footer a{text-decoration:none}
       <div class="phone"><div class="screen" id="pp"></div></div>
       <div class="pd" id="pd"></div>
     </div>
+    <div class="shots" id="shots"></div>
     <p class="note">Phone screens show sample data.</p>
   </div>
 </section>
@@ -529,13 +542,19 @@ const P=[
   feats:['Seat-and-shift memberships','Unsold rent tracked as lost revenue','Automatic WhatsApp fee reminders','Owner and student apps','Web admin dashboard','15-table multi-tenant schema'],
   next:'Launching first with libraries in Jammu and Kashmir.',
   tags:['Flutter','Supabase','n8n','WhatsApp Cloud API','Next.js admin']},
- {id:'chitbook',app:'ChitBook',c:'#ea580c',sub:'Group of 20 · Month 7',k:'This month\'s pot',v:'₹1,00,000',kd:'Draw on the 5th',
-  rows:[['7','Lucky draw','Animated reveal on the 5th','Soon'],['U','UPI received','14 of 20 members','₹70k'],['P','PDF statement','Month 6 report','Share'],['R','Reminders','6 members pending','Send']],tabs:['Groups','Draw','Payments','Reports'],
-  t:[['U','UPI payment logged','Member 14 of 20 paid'],['7','Draw is on the 5th','Reveal opens for all members']],
-  status:'Designed, 19 screens',for:'For chit fund organisers',prob:'Rotating savings groups live in notebooks, where payments are hard to check and the draw is hard to trust.',
-  feats:['Lucky-draw model','Animated draw reveal everyone can watch','UPI payment tracking','PDF reports by member and month','Material 3 design'],
-  next:'Moving from design into build.',
-  tags:['Flutter','Material 3','PDF export','UPI tracking']},
+ {id:'kitty',app:'Kitty',c:'#4A2FD0',sub:'Friends Chit · Member #14',k:'Draw 8 of 20',v:'Starts in 2d 4h',kd:'Sun 14 Dec · 8:00 pm',
+  rows:[['P','December instalment','₹5,000 due · pay by UPI','Pay'],['D','Draws done','7 of 20 complete','7/20'],['M','Members','20 in this chit','20'],['W','Message the organiser','On WhatsApp','Open']],tabs:['Home','Live','Payments','Me'],
+  t:[['L','The draw is LIVE now','Tap to watch and listen'],['W','You won draw 7','₹1,00,000 payout']],
+  status:'Live at kitty.sbnapps.com',live:1,for:'For chit fund organisers and their members',prob:'Chit funds run on notebooks and trust. Members can\'t see the draw, payments are chased one call at a time, and nobody can check who won what.',
+  feats:['Live draw on every phone at the same moment','Live organiser audio, with a recorded replay','Aadhaar Secure QR check for every member','UPI payments and monthly tracking','WhatsApp reminders for draws and dues','Several chits and organisers per workspace'],
+  next:'Android and iOS apps from the same Flutter code, published to the Play Store and App Store.',
+  tags:['Flutter','Supabase Realtime','WebRTC audio','Aadhaar QR'],url:'https://kitty.sbnapps.com',
+  screens:[
+   {cap:'Member home',k:'Draw 8 of 20',v:'Starts in 2d 4h',kd:'Sun 14 Dec · 8:00 pm',sub:'Friends Chit · Member #14',rows:[['P','December instalment','₹5,000 due','Pay'],['D','Draws done','7 of 20','7/20'],['W','Message organiser','WhatsApp','Open']],tabs:['Home','Live','Payments','Me']},
+   {cap:'Live draw',k:'Live draw · 13 in the pot',v:'',kd:'',drum:1,sub:'Listening live',rows:[['A','Organiser is speaking','Live audio','LIVE'],['R','Replay saved','For anyone who missed it','Later']],tabs:['Home','Live','Payments','Me'],tab:1},
+   {cap:'Payments by UPI',k:'Pay December by UPI',v:'₹5,000',kd:'Monthly instalment',sub:'Payments',rows:[['N','November','Paid by UPI','✓'],['O','October','Paid by UPI','✓'],['T','Tell the organiser I paid','UTR optional','Send']],tabs:['Home','Live','Payments','Me'],tab:2},
+   {cap:'Organiser home',k:'Pot / month',v:'₹1,00,000',kd:'December: 17 of 20 paid',sub:'Organiser · Friends Chit',rows:[['L','Go to live draw','Sun · 8:00 pm','Open'],['A','Aadhaar review','2 waiting','Review'],['R','Reminders','Draw and dues','Send']],tabs:['Home','Members','Payments','Live']},
+   {cap:'Live draw console',k:'You are live',v:'Recording',kd:'Live room is open, members can join',sub:'Draw 8 · 18 listening',rows:[['M','Mic on','Members are listening','On'],['D','Draw winner','From 13 in the pot','Draw'],['P','Publish result','Share on WhatsApp','Publish']],tabs:['Home','Members','Payments','Live'],tab:3}]},
 {id:'kehzabr',app:'Kehzabr',c:'#7c2d92',sub:'kehzabr.com · Made to measure',k:'Next fitting',v:'Sat 11:00',kd:'Our tailor comes to your home',
   rows:[['F','Doorstep fitting','Saturday · at home','Booked'],['M','My measurements','Saved · 27 points','View'],['O','Order K-2041','Frock + shalwar · Stitching','70%'],['N','New designs','Winter collection','Shop']],tabs:['Home','Shop','Orders','Me'],
   t:[['F','Fitting booked','Saturday 11:00, at home'],['O','Order K-2041','Out for delivery today']],
@@ -552,7 +571,7 @@ const P=[
   tags:['Flutter','Clean Architecture','Dio','Cubit']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const scr=p=>`<div class="scr in" style="--c:${p.c}"><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="ab">${p.ur?`<span class="ur" lang="ur">${p.ur}</span>`:''}<b>${esc(p.app)}</b><small>${esc(p.sub)}</small></div><div class="hc"><small>${esc(p.k)}</small><strong>${esc(p.v)}</strong><span>${esc(p.kd)}</span></div><div class="rows">${p.rows.map(r=>`<div class="r"><i>${esc(r[0])}</i><div><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div><em>${esc(r[3])}</em></div>`).join('')}</div><div class="tb">${p.tabs.map((t,i)=>`<span class="${i?'':'on'}">${t}</span>`).join('')}</div></div>`;
+const scr=p=>`<div class="scr in" style="--c:${p.c}"><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="ab">${p.ur?`<span class="ur" lang="ur">${p.ur}</span>`:''}<b>${esc(p.app)}</b><small>${esc(p.sub)}</small></div><div class="hc"><small>${esc(p.k)}</small>${p.drum?'<div class="drum"><b>14</b><svg viewBox="0 0 100 100">'+Array.from({length:12},(_,i)=>`<circle cx="${50+40*Math.cos(i*Math.PI/6)}" cy="${50+40*Math.sin(i*Math.PI/6)}" r="${i%3?4:6}" fill="${i===0?'#FFB020':'var(--c)'}" opacity="${i%3?.45:1}"/>`).join('')+'</svg></div>':`<strong>${esc(p.v)}</strong><span>${esc(p.kd)}</span>`}</div><div class="rows">${p.rows.map(r=>`<div class="r"><i>${esc(r[0])}</i><div><b>${esc(r[1])}</b><small>${esc(r[2])}</small></div><em>${esc(r[3])}</em></div>`).join('')}</div><div class="tb">${p.tabs.map((t,i)=>`<span class="${i===(p.tab||0)?'on':''}">${t}</span>`).join('')}</div></div>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
@@ -579,7 +598,8 @@ $('mq').innerHTML=half+half;
 const tabs=$('tabs'),pp=$('pp'),pd=$('pd');
 tabs.innerHTML=P.map((p,i)=>`<button role="tab" style="--c:${p.c}" data-i="${i}" id="tab-${p.id}">${p.app}</button>`).join('');
 const showProd=i=>{const p=P[i];pp.innerHTML=scr(p);pd.classList.remove('swap');void pd.offsetWidth;pd.classList.add('swap');$('prod').style.setProperty('--c',p.c);
- pd.innerHTML=`<span class="status${p.live?' live':''}">${esc(p.status)}</span><h3>${esc(p.app)}</h3><p class="for">${esc(p.for)}</p><p class="prob">${esc(p.prob)}</p><ul class="feats">${p.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="next"><b>Next: </b>${esc(p.next)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+ const sh=$('shots');sh.innerHTML=p.screens?`<h3>${esc(p.app)} screens</h3><div class="shotrow">${p.screens.map(x=>`<figure class="shot"><div class="phone"><div class="screen">${scr({...x,c:p.c,app:p.app})}</div></div><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>`:'';
+ pd.innerHTML=`<span class="status${p.live?' live':''}">${esc(p.status)}</span><h3>${esc(p.app)}</h3><p class="for">${esc(p.for)}</p><p class="prob">${esc(p.prob)}</p><ul class="feats">${p.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="next"><b>Next: </b>${esc(p.next)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p.url?`<p style="margin-top:18px"><a class="btn solid" href="${p.url}" target="_blank" rel="noopener">Open ${esc(p.app)} ↗</a></p>`:''}`;
  [...tabs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)})};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showProd(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cur=[...tabs.children].findIndex(b=>b.classList.contains('on'));const n=(cur+(e.key==='ArrowRight'?1:P.length-1))%P.length;showProd(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})});
