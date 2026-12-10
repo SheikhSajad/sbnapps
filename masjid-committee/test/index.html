@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Test the Masjid Committee app</title>
+<meta name="description" content="Help test the Masjid Committee app before it goes on the Play Store. Three quick steps on your Android phone.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Test the Masjid Committee app">
+<meta property="og:description" content="3 quick steps on your Android phone. JazakAllah khair for helping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/masjid-committee/mc.css">
+<style>
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
+.step{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start}
+.num{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.step b{font-size:18px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.go{justify-self:start;margin-top:10px;display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;font-size:16px}
+.go.gold{background:var(--acc);color:#1b1500}
+.warn{border-left:4px solid var(--acc)}
+#notandroid{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/masjid-committee/">Masjid Committee <span class="mute" style="font-weight:600">by SBNApps</span></a><nav><a href="/masjid-committee/privacy/">Privacy</a><a href="/">SBNApps</a></nav></div></header>
+<main>
+<span class="kick">Become a tester</span>
+<h1>Help us launch the Masjid Committee app</h1>
+<p>Google needs 20 people to test the app for 14 days before it can go on the Play Store. It takes 2 minutes. JazakAllah khair 🤲</p>
+
+<div class="box warn" id="notandroid"><b>Please open this page on your Android phone.</b><br><span class="mute">The app is for Android. Copy this link and open it on the phone where you'll install the app: <b>sbnapps.com/masjid-committee/test</b></span></div>
+
+<ol class="steps">
+<li class="step"><span class="num">1</span><b>Join the testers group</b><p>Tap <b>Join group</b> at the top. If it says "You don't have permission", ignore that and tap Join group. Use the same Google account as your Play Store.</p><a class="go" href="https://groups.google.com/g/sbnapps-testers" target="_blank" rel="noopener">Open testers group</a></li>
+<li class="step"><span class="num">2</span><b>Become a tester</b><p>Tap <b>Become a tester</b>. You'll see "You are a tester" in green.</p><a class="go" href="https://play.google.com/apps/testing/com.sbnapps.masjidcommittee" target="_blank" rel="noopener">Become a tester</a></li>
+<li class="step"><span class="num">3</span><b>Install from Play Store</b><p>Opens the Play Store app directly. If it says "not found", wait an hour after step 2 and try again.</p><a class="go gold" id="install" href="https://play.google.com/store/apps/details?id=com.sbnapps.masjidcommittee">Open in Play Store</a></li>
+</ol>
+
+<div class="box"><b>Please keep the app installed for 14 days</b> and open it now and then. Don't leave the test; Google counts every day.</div>
+<p class="ur" lang="ur">ایپ کو ۱۴ دن تک انسٹال رکھیں۔ جزاک اللہ خیر</p>
+<p class="mute">Something not working? WhatsApp us and we'll help.</p>
+</main>
+<script>
+(function(){
+  var pkg='com.sbnapps.masjidcommittee';
+  var web='https://play.google.com/store/apps/details?id='+pkg;
+  var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua)){
+    document.getElementById('install').href='intent://details?id='+pkg+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+  }else{
+    document.getElementById('notandroid').style.display='block';
+  }
+})();
+</script>
+</body>
+</html>
