@@ -354,7 +354,7 @@ footer a{text-decoration:none}
 
     <div class="stats">
       <div class="stat"><strong data-n="14">14</strong><span>years of engineering behind the studio</span></div>
-      <div class="stat"><strong data-n="6">6</strong><span>products in production, live trial or build</span></div>
+      <div class="stat"><strong data-n="7">7</strong><span>products in production, live trial or build</span></div>
       <div class="stat"><strong>1 stack</strong><span>Flutter, Supabase, n8n, WhatsApp, end to end</span></div>
       <div class="stat"><strong>2 scripts</strong><span>English and Urdu Nastaliq in the same app</span></div>
     </div>
@@ -366,7 +366,7 @@ footer a{text-decoration:none}
 <section class="band" id="products">
   <div class="wrap">
     <div class="head">
-      <h2>Six products, each born from a real register.</h2>
+      <h2>Seven products, each born from a real register.</h2>
       <p class="mute">Every app started with a notebook, a WhatsApp group or a stack of paper slips that wasn't working. Pick one to see what it does, who it's for and where it stands today.</p>
     </div>
     <div class="tabs scroll" id="tabs" role="tablist" aria-label="Products"></div>
@@ -411,7 +411,7 @@ footer a{text-decoration:none}
 
 <div class="kband" aria-hidden="true">
   <div class="krow" id="k1">Flutter <i>✦</i> Supabase <i>✦</i> <em>n8n</em> <i>✦</i> WhatsApp <i>✦</i> Postgres <i>✦</i> Riverpod <i>✦</i> Flutter <i>✦</i> Supabase</div>
-  <div class="krow alt" id="k2">Masjids ✦ Boutiques ✦ Schools ✦ Libraries ✦ Chit funds ✦ Masjids ✦ Boutiques ✦ Schools</div>
+  <div class="krow alt" id="k2">Masjids ✦ Boutiques ✦ Schools ✦ Shops ✦ Libraries ✦ Chit funds ✦ Masjids ✦ Boutiques ✦ Schools</div>
 </div>
 
 <section class="band dark" id="stack">
@@ -562,6 +562,19 @@ const P=[
   feats:['Book a doorstep measurement','Measurements saved for every future order','Track each piece from cutting to delivery','Shop Kehzabr\'s own designs','Orders flow straight into Silai','Backed by a 24-person karigar workshop'],
   next:'Booking and services are being finished, then other boutiques join so customers can choose who stitches their order.',
   tags:['Flutter','Riverpod','GoRouter','Dio + Hive cache','kehzabr.com']},
+ {id:'localmart',app:'LocalMart',c:'#ea580c',sub:'Needs Store · open now',k:'Cart · 6 items',v:'₹842',kd:'Add ₹158 more for free delivery',
+  rows:[['A','Aashirvaad Atta 5 kg','₹265 · MRP ₹290','ADD'],['M','Amul Milk 1 L','₹66','− 1 +'],['T','Tata Salt 1 kg','₹28','ADD'],['O','Order LM-108','Packed · on the way','Live']],tabs:['Home','Categories','Cart','Orders'],
+  t:[['O','Order accepted','Needs Store is packing it'],['D','Out for delivery','Arriving in about 20 minutes']],
+  status:'In build · first shop going live',live:1,for:'For neighbourhood shops and the families who order from them',prob:'Local shops take orders on calls and WhatsApp, lose track of them, and the big delivery apps never reach smaller towns.',
+  feats:['Many shops in one app, each with its own catalogue','Categories, search, MRP and discounts','Cart with minimum order and free-delivery nudge','Phone OTP login only at checkout','Cash on delivery with live order tracking','Web panel for shops: products, photos, orders'],
+  next:'Needs Store goes live first, then more shops nearby join the same app.',
+  tags:['Flutter','Supabase','Realtime order status','Shop web panel'],
+  screens:[
+   {cap:'Pick a store',sub:'Delivering to Home',k:'Shops near you',v:'3 open now',kd:'Groceries, fruit and more',rows:[['N','Needs Store','Groceries · 20 min','Open'],['F','Fresh Fruits','Fruit and vegetables','Open'],['B','Bakery','Opens at 7 am','Soon']],tabs:['Home','Categories','Cart','Orders']},
+   {cap:'Store aisle',sub:'Needs Store · Staples',k:'Atta, rice and dal',v:'48 items',kd:'Search or pick a category',rows:[['A','Aashirvaad Atta 5 kg','₹265 · 9% off','ADD'],['R','Basmati Rice 1 kg','₹120','ADD'],['D','Toor Dal 1 kg','₹158','− 1 +']],tabs:['Home','Categories','Cart','Orders'],tab:1},
+   {cap:'Cart and checkout',sub:'Needs Store',k:'To pay · cash on delivery',v:'₹842',kd:'Add ₹158 more for free delivery',rows:[['A','Atta 5 kg × 1','₹265','−1+'],['M','Milk 1 L × 3','₹198','−3+'],['P','Place order','OTP login first time','Order']],tabs:['Home','Categories','Cart','Orders'],tab:2},
+   {cap:'Live order tracking',sub:'Order LM-108',k:'Status',v:'On the way',kd:'Updates live from the shop',rows:[['1','Accepted','6:42 pm','✓'],['2','Packed','6:51 pm','✓'],['3','Out for delivery','6:58 pm','Now']],tabs:['Home','Categories','Cart','Orders'],tab:3},
+   {cap:'Shop panel',sub:'Needs Store · Owner',k:'Today',v:'23 orders',kd:'₹14,260 · 3 waiting',rows:[['N','New order LM-112','6 items · ₹540','Accept'],['P','Add a product','Name, MRP, photo','Add'],['S','Shop is open','Tap to close for the day','Open']],tabs:['Orders','Products','Shop','Reports']}]},
  {id:'ilmpath',app:'ILMPath',c:'#4f46e5',sub:'Student dashboard',k:'Classes today',v:'6',kd:'Next: Maths at 10:40',
   rows:[['T','Timetable','6 periods today','View'],['N','Notices','Parent meeting Saturday','New'],['P','Profile','Grade 2 · Section A','Open'],['A','Attendance','Arrives in Phase 2','Soon']],tabs:['Home','Classes','Notices','Me'],
   t:[['N','New notice','Parent meeting on Saturday'],['T','Next class','Maths at 10:40']],
@@ -590,7 +603,7 @@ const countUp=el=>{const n=+el.dataset.n,t0=performance.now();const tick=now=>{c
 if(!RM){const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);ioN.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(el=>ioN.observe(el))}
 
 /* marquee */
-const words=['Masjids','Flutter','Boutiques','Supabase','Study libraries','n8n','Schools','WhatsApp Cloud API','Chit funds','Postgres','Preschools','Riverpod','Karigar workshops','Next.js'];
+const words=['Masjids','Flutter','Boutiques','Supabase','Study libraries','n8n','Schools','WhatsApp Cloud API','Chit funds','Postgres','Local shops','Realtime','Preschools','Riverpod','Karigar workshops','Next.js'];
 const half=words.map(w=>`<span>${w}<b>•</b></span>`).join('');
 $('mq').innerHTML=half+half;
 
