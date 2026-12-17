@@ -228,6 +228,8 @@ footer a{text-decoration:none}
 .shotrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
 .shot{flex:none;margin:0;scroll-snap-align:start;display:grid;gap:10px;justify-items:center}
 .shot .phone{position:relative;left:auto;top:auto;margin:0;width:272px;height:556px;zoom:.74;box-shadow:none;animation:none}
+.rframe{width:214px;aspect-ratio:9/16;border:7px solid #0d0b16;border-radius:30px;overflow:hidden;background:#0d0b16;box-shadow:0 18px 0 -10px rgba(20,17,43,.18)}
+.rframe img{display:block;width:100%;height:100%;object-fit:cover}
 .shot figcaption{font-weight:700;font-size:15px}
 .shot .scr.in{animation:none}
 .drum{position:relative;width:108px;height:108px;margin:6px auto 2px}
@@ -527,7 +529,8 @@ const P=[
   status:'In production',live:1,for:'For masjid committees across India',prob:'Committees run donations, Friday collections and announcements from paper registers and forwarded messages.',
   feats:['Members and donations ledger','Friday collections and expenses','Announcements to the whole jama\'at','Prayer times with Hijri calendar','Bilingual English and Urdu Nastaliq','Each masjid isolated with row-level security'],
   next:'Followers who aren\'t on the register can follow nearby masjids for timings and give voluntary donations, plus area-wide janaza alerts across every masjid in a town.',
-  tags:['Flutter','Supabase','8 tables with RLS','Feature-first architecture']},
+  tags:['Flutter','Supabase','8 tables with RLS','Feature-first architecture'],
+  real:[['masjid-1','Dashboard'],['masjid-2','Urdu home'],['masjid-3','Members'],['masjid-4','Prayer times'],['masjid-5','Donations'],['masjid-6','News'],['masjid-7','Masjid near me']]},
  {id:'silai',app:'Silai',c:'#c2185b',sub:'The Stitch Studio · Front desk',k:'Pieces in work',v:'42',kd:'9 due this week',
   rows:[['M','Order #1182','Frock + shalwar · Master','Cutting'],['K','Order #1179','Thread work · Karigar','Stitching'],['A','Audio note','Sleeve 21 · neck 7½','0:14'],['R','Order #1171','Ready for trial','Ready']],tabs:['Orders','Measure','Staff','Customers'],
   t:[['M','Sent to master','Order #1182, diagram attached'],['R','Ready for trial','Customer told on WhatsApp']],
@@ -569,6 +572,7 @@ const P=[
   feats:['Many shops in one app, each with its own catalogue','Categories, search, MRP and discounts','Cart with minimum order and free-delivery nudge','Phone OTP login only at checkout','Cash on delivery with live order tracking','Web panel for shops: products, photos, orders'],
   next:'Needs Store goes live first, then more shops nearby join the same app.',
   tags:['Flutter','Supabase','Realtime order status','Shop web panel'],
+  real:[['localmart-1','Home'],['localmart-2','Store aisle'],['localmart-3','Search'],['localmart-4','Checkout'],['localmart-5','Order tracking']],
   screens:[
    {cap:'Pick a store',sub:'Delivering to Home',k:'Shops near you',v:'3 open now',kd:'Groceries, fruit and more',rows:[['N','Needs Store','Groceries · 20 min','Open'],['F','Fresh Fruits','Fruit and vegetables','Open'],['B','Bakery','Opens at 7 am','Soon']],tabs:['Home','Categories','Cart','Orders']},
    {cap:'Store aisle',sub:'Needs Store · Staples',k:'Atta, rice and dal',v:'48 items',kd:'Search or pick a category',rows:[['A','Aashirvaad Atta 5 kg','₹265 · 9% off','ADD'],['R','Basmati Rice 1 kg','₹120','ADD'],['D','Toor Dal 1 kg','₹158','− 1 +']],tabs:['Home','Categories','Cart','Orders'],tab:1},
@@ -611,7 +615,7 @@ $('mq').innerHTML=half+half;
 const tabs=$('tabs'),pp=$('pp'),pd=$('pd');
 tabs.innerHTML=P.map((p,i)=>`<button role="tab" style="--c:${p.c}" data-i="${i}" id="tab-${p.id}">${p.app}</button>`).join('');
 const showProd=i=>{const p=P[i];pp.innerHTML=scr(p);pd.classList.remove('swap');void pd.offsetWidth;pd.classList.add('swap');$('prod').style.setProperty('--c',p.c);
- const sh=$('shots');sh.innerHTML=p.screens?`<h3>${esc(p.app)} screens</h3><div class="shotrow">${p.screens.map(x=>`<figure class="shot"><div class="phone"><div class="screen">${scr({...x,c:p.c,app:p.app})}</div></div><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>`:'';
+ const sh=$('shots');sh.innerHTML=p.real?`<h3>${esc(p.app)}: real app screens</h3><div class="shotrow">${p.real.map(([f,c])=>`<figure class="shot rshot"><div class="rframe"><img src="shots/${f}.jpg" width="540" height="960" loading="lazy" alt="${esc(p.app)} – ${esc(c)}"></div><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:p.screens?`<h3>${esc(p.app)} screens</h3><div class="shotrow">${p.screens.map(x=>`<figure class="shot"><div class="phone"><div class="screen">${scr({...x,c:p.c,app:p.app})}</div></div><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>`:'';
  pd.innerHTML=`<span class="status${p.live?' live':''}">${esc(p.status)}</span><h3>${esc(p.app)}</h3><p class="for">${esc(p.for)}</p><p class="prob">${esc(p.prob)}</p><ul class="feats">${p.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="next"><b>Next: </b>${esc(p.next)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${p.url?`<p style="margin-top:18px"><a class="btn solid" href="${p.url}" target="_blank" rel="noopener">Open ${esc(p.app)} ↗</a></p>`:''}`;
  [...tabs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)})};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showProd(+b.dataset.i)});
